@@ -1,0 +1,37 @@
+<div class="container my-5">
+  <h1 class="mb-4">All Restaurants</h1>
+
+  <div class="row">
+    <% @restaurants.each do |restaurant| %>
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= link_to restaurant.name, restaurant_path(restaurant), class: "text-decoration-none" %></h5>
+            <p class="card-text">
+              <span class="badge bg-info"><%= restaurant.cuisine_type.name %></span><br>
+              <small class="text-muted">
+                <i class="bi bi-geo-alt"></i> <%= restaurant.city %>, <%= restaurant.state %>
+              </small>
+            </p>
+            <% if restaurant.phone.present? %>
+              <p class="card-text"><small><i class="bi bi-telephone"></i> <%= restaurant.phone %></small></p>
+            <% end %>
+            <% if restaurant.reviews.any? %>
+              <p class="card-text">
+                <small class="text-warning">
+                  <% restaurant.average_rating.to_i.times do %>★<% end %>
+                  <%= restaurant.average_rating %>
+                </small>
+              </p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-center mt-4">
+    <%= paginate @restaurants %>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="container my-5">
+  <div class="row">
+    <div class="col-lg-8">
+      <h1><%= @restaurant.name %></h1>
+
+      <p>
+        <%= link_to @restaurant.cuisine_type.name, cuisine_type_path(@restaurant.cuisine_type), class: "badge bg-info text-decoration-none" %>
+      </p>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Location</h5>
+          <p class="card-text">
+            <i class="bi bi-geo-alt"></i> <%= @restaurant.full_address %>
+          </p>
+          <% if @restaurant.phone.present? %>
+            <p class="card-text">
+              <i class="bi bi-telephone"></i> <%= @restaurant.phone %>
+            </p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <h3>Reviews</h3>
+      <% if @restaurant.reviews.any? %>
+        <div class="mb-3">
+          <strong>Average Rating:</strong>
+          <span class="text-warning">
+            <% @restaurant.average_rating.to_i.times do %>★<% end %>
+            <%= @restaurant.average_rating %> / 5
+          </span>
+        </div>
+
+        <% @restaurant.reviews.order(created_at: :desc).limit(5).each do |review| %>
+          <div class="card mb-3">
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted"><%= review.reviewer_name %></h6>
+              <p class="text-warning mb-1">
+                <% review.rating.times do %>★<% end %>
+              </p>
+              <p class="card-text"><%= review.comment %></p>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="text-muted">No reviews yet.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <%= link_to "← Back to Restaurants", restaurants_path, class: "btn btn-outline-secondary mt-3" %>
+</div>

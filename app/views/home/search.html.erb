@@ -1,0 +1,75 @@
+<div class="container my-5">
+  <h1 class="mb-4">Search</h1>
+
+  <!-- Search Form -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <%= form_with url: search_path, method: :get, local: true do |f| %>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <%= f.text_field :query, class: "form-control", placeholder: "Search recipes or restaurants...", value: @query %>
+          </div>
+          <div class="col-md-4">
+            <%= f.select :cuisine_type_id,
+                options_from_collection_for_select(@cuisine_types, :id, :name, @cuisine_filter),
+                { include_blank: "All Cuisines" },
+                { class: "form-select" } %>
+          </div>
+          <div class="col-md-2">
+            <%= f.submit "Search", class: "btn btn-primary w-100" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <% if @query.present? || @cuisine_filter.present? %>
+    <h2>Search Results</h2>
+
+    <!-- Recipes Results -->
+    <% if @recipes.any? %>
+      <h3 class="mt-4">Recipes (<%= @recipes.count %>)</h3>
+      <div class="row">
+        <% @recipes.limit(6).each do |recipe| %>
+          <div class="col-md-4 col-sm-6 mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title"><%= link_to recipe.title, recipe_path(recipe), class: "text-decoration-none" %></h5>
+                <p class="card-text">
+                  <span class="badge bg-info"><%= recipe.cuisine_type.name %></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-muted">No recipes found.</p>
+    <% end %>
+
+    <!-- Restaurants Results -->
+    <% if @restaurants.any? %>
+      <h3 class="mt-4">Restaurants (<%= @restaurants.count %>)</h3>
+      <div class="row">
+        <% @restaurants.limit(6).each do |restaurant| %>
+          <div class="col-md-4 col-sm-6 mb-3">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title"><%= link_to restaurant.name, restaurant_path(restaurant), class: "text-decoration-none" %></h5>
+                <p class="card-text">
+                  <span class="badge bg-info"><%= restaurant.cuisine_type.name %></span><br>
+                  <small class="text-muted"><i class="bi bi-geo-alt"></i> <%= restaurant.city %></small>
+                </p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-muted">No restaurants found.</p>
+    <% end %>
+  <% else %>
+    <p class="text-muted">Enter a search term or select a cuisine to begin searching.</p>
+  <% end %>
+</div>

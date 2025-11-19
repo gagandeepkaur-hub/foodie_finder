@@ -1,0 +1,21 @@
+<div class="container my-5">
+  <h1 class="mb-4">Browse by Cuisine</h1>
+
+  <div class="row">
+    <% @cuisine_types.each do |cuisine| %>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <%= link_to cuisine_type_path(cuisine), class: "text-decoration-none" do %>
+          <div class="card h-100 text-center">
+            <div class="card-body">
+              <h3><%= cuisine.name %></h3>
+              <p class="card-text text-muted">
+                <%= cuisine.recipes.count %> recipes<br>
+                <%= cuisine.restaurants.count %> restaurants
+              </p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

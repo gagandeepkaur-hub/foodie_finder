@@ -1,0 +1,107 @@
+<!-- Hero Section -->
+<div class="bg-light py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto text-center">
+        <h1 class="display-4">Welcome to Foodie Finder</h1>
+        <p class="lead">Discover amazing recipes and find great restaurants near you</p>
+        <%= link_to "Search Now", search_path, class: "btn btn-primary btn-lg mt-3" %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Browse by Cuisine -->
+<div class="container my-5">
+  <h2 class="mb-4">Browse by Cuisine</h2>
+  <div class="row">
+    <% @cuisine_types.each do |cuisine| %>
+      <div class="col-md-3 col-sm-6 mb-3">
+        <%= link_to cuisine_type_path(cuisine), class: "text-decoration-none" do %>
+          <div class="card h-100 text-center">
+            <div class="card-body">
+              <h5 class="card-title"><%= cuisine.name %></h5>
+              <p class="card-text text-muted">
+                <%= cuisine.recipes.count %> recipes,
+                <%= cuisine.restaurants.count %> restaurants
+              </p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Featured Recipes -->
+<div class="container my-5">
+  <h2 class="mb-4">Featured Recipes</h2>
+  <div class="row">
+    <% @featured_recipes.each do |recipe| %>
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card h-100">
+          <% if recipe.image_url.present? %>
+            <%= image_tag recipe.image_url, class: "card-img-top", alt: recipe.title, style: "height: 200px; object-fit: cover;" %>
+          <% else %>
+            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+              <i class="bi bi-egg-fried text-white" style="font-size: 3rem;"></i>
+            </div>
+          <% end %>
+          <div class="card-body">
+            <h5 class="card-title"><%= link_to recipe.title, recipe_path(recipe), class: "text-decoration-none" %></h5>
+            <p class="card-text">
+              <span class="badge bg-info"><%= recipe.cuisine_type.name %></span>
+              <% if recipe.ready_in_minutes %>
+                <span class="badge bg-secondary"><i class="bi bi-clock"></i> <%= recipe.ready_in_minutes %> min</span>
+              <% end %>
+            </p>
+            <% if recipe.reviews.any? %>
+              <p class="card-text">
+                <small class="text-warning">
+                  <% recipe.average_rating.to_i.times do %>★<% end %>
+                  <%= recipe.average_rating %>
+                </small>
+              </p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="text-center">
+    <%= link_to "View All Recipes", recipes_path, class: "btn btn-outline-primary" %>
+  </div>
+</div>
+
+<!-- Featured Restaurants -->
+<div class="container my-5">
+  <h2 class="mb-4">Featured Restaurants</h2>
+  <div class="row">
+    <% @featured_restaurants.each do |restaurant| %>
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= link_to restaurant.name, restaurant_path(restaurant), class: "text-decoration-none" %></h5>
+            <p class="card-text">
+              <span class="badge bg-info"><%= restaurant.cuisine_type.name %></span><br>
+              <small class="text-muted">
+                <i class="bi bi-geo-alt"></i> <%= restaurant.city %>, <%= restaurant.state %>
+              </small>
+            </p>
+            <% if restaurant.reviews.any? %>
+              <p class="card-text">
+                <small class="text-warning">
+                  <% restaurant.average_rating.to_i.times do %>★<% end %>
+                  <%= restaurant.average_rating %>
+                </small>
+              </p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="text-center">
+    <%= link_to "View All Restaurants", restaurants_path, class: "btn btn-outline-primary" %>
+  </div>
+</div>

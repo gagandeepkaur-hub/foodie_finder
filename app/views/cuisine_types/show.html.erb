@@ -1,0 +1,53 @@
+<div class="container my-5">
+  <h1 class="mb-4"><%= @cuisine_type.name %> Cuisine</h1>
+
+  <!-- Recipes Section -->
+  <section class="mb-5">
+    <h2>Recipes</h2>
+    <% if @recipes.any? %>
+      <div class="row">
+        <% @recipes.each do |recipe| %>
+          <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card h-100">
+              <% if recipe.image_url.present? %>
+                <%= image_tag recipe.image_url, class: "card-img-top", alt: recipe.title, style: "height: 180px; object-fit: cover;" %>
+              <% end %>
+              <div class="card-body">
+                <h5 class="card-title"><%= link_to recipe.title, recipe_path(recipe), class: "text-decoration-none" %></h5>
+                <% if recipe.ready_in_minutes %>
+                  <p class="card-text"><small><i class="bi bi-clock"></i> <%= recipe.ready_in_minutes %> min</small></p>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="d-flex justify-content-center mt-3">
+        <%= paginate @recipes, param_name: 'recipes_page' %>
+      </div>
+    <% else %>
+      <p class="text-muted">No recipes found for this cuisine.</p>
+    <% end %>
+  </section>
+
+  <!-- Restaurants Section -->
+  <section>
+    <h2>Restaurants</h2>
+    <% if @restaurants.any? %>
+      <div class="row">
+        <% @restaurants.each do |restaurant| %>
+          <div class="col-md-4 col-sm-6 mb-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title"><%= link_to restaurant.name, restaurant_path(restaurant), class: "text-decoration-none" %></h5>
+                <p class="card-text"><small class="text-muted"><i class="bi bi-geo-alt"></i> <%= restaurant.city %>, <%= restaurant.state %></small></p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="d-flex justify-content-center mt-3">
+        <%= paginate @restaurants, param_name: 'restaurants_page' %>
+      </div>
+    <% else %>
+      <p class="text

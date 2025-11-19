@@ -1,0 +1,73 @@
+<div class="container my-5">
+  <div class="row">
+    <div class="col-lg-8">
+      <h1><%= @recipe.title %></h1>
+
+      <p>
+        <%= link_to @recipe.cuisine_type.name, cuisine_type_path(@recipe.cuisine_type), class: "badge bg-info text-decoration-none" %>
+        <% if @recipe.ready_in_minutes %>
+          <span class="badge bg-secondary"><i class="bi bi-clock"></i> <%= @recipe.ready_in_minutes %> min</span>
+        <% end %>
+        <% if @recipe.servings %>
+          <span class="badge bg-success"><i class="bi bi-people"></i> Serves <%= @recipe.servings %></span>
+        <% end %>
+      </p>
+
+      <% if @recipe.image_url.present? %>
+        <%= image_tag @recipe.image_url, class: "img-fluid rounded mb-4", alt: @recipe.title %>
+      <% end %>
+
+      <% if @recipe.summary.present? %>
+        <h3>About</h3>
+        <div class="mb-4">
+          <%= sanitize @recipe.summary %>
+        </div>
+      <% end %>
+
+      <% if @recipe.ingredients.any? %>
+        <h3>Ingredients</h3>
+        <ul class="list-group mb-4">
+          <% @recipe.recipe_ingredients.includes(:ingredient).each do |ri| %>
+            <li class="list-group-item">
+              <%= ri.amount %> <%= ri.unit %> <%= ri.ingredient.name %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <% if @recipe.instructions.present? %>
+        <h3>Instructions</h3>
+        <p><%= @recipe.instructions %></p>
+      <% end %>
+    </div>
+
+    <div class="col-lg-4">
+      <h3>Reviews</h3>
+      <% if @recipe.reviews.any? %>
+        <div class="mb-3">
+          <strong>Average Rating:</strong>
+          <span class="text-warning">
+            <% @recipe.average_rating.to_i.times do %>★<% end %>
+            <%= @recipe.average_rating %> / 5
+          </span>
+        </div>
+
+        <% @recipe.reviews.order(created_at: :desc).limit(5).each do |review| %>
+          <div class="card mb-3">
+            <div class="card-body">
+              <h6 class="card-subtitle mb-2 text-muted"><%= review.reviewer_name %></h6>
+              <p class="text-warning mb-1">
+                <% review.rating.times do %>★<% end %>
+              </p>
+              <p class="card-text"><%= review.comment %></p>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="text-muted">No reviews yet.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <%= link_to "← Back to Recipes", recipes_path, class: "btn btn-outline-secondary mt-3" %>
+</div>

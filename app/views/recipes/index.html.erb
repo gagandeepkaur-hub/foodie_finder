@@ -1,0 +1,41 @@
+<div class="container my-5">
+  <h1 class="mb-4">All Recipes</h1>
+
+  <div class="row">
+    <% @recipes.each do |recipe| %>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <div class="card h-100">
+          <% if recipe.image_url.present? %>
+            <%= image_tag recipe.image_url, class: "card-img-top", alt: recipe.title, style: "height: 180px; object-fit: cover;" %>
+          <% else %>
+            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 180px;">
+              <i class="bi bi-egg-fried text-white" style="font-size: 2.5rem;"></i>
+            </div>
+          <% end %>
+          <div class="card-body">
+            <h5 class="card-title"><%= link_to recipe.title, recipe_path(recipe), class: "text-decoration-none" %></h5>
+            <p class="card-text">
+              <span class="badge bg-info"><%= recipe.cuisine_type.name %></span>
+              <% if recipe.ready_in_minutes %>
+                <span class="badge bg-secondary"><i class="bi bi-clock"></i> <%= recipe.ready_in_minutes %> min</span>
+              <% end %>
+            </p>
+            <% if recipe.reviews.any? %>
+              <p class="card-text">
+                <small class="text-warning">
+                  <% recipe.average_rating.to_i.times do %>★<% end %>
+                  <%= recipe.average_rating %>
+                </small>
+              </p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-center mt-4">
+    <%= paginate @recipes %>
+  </div>
+</div>
